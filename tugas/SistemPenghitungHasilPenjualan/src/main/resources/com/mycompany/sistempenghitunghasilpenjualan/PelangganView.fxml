@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.sistempenghitunghasilpenjualan.PelangganController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Manajemen Pelanggan &amp; Member" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="140"/>
+            <ColumnConstraints prefWidth="220"/>
+            <ColumnConstraints prefWidth="140"/>
+            <ColumnConstraints prefWidth="220"/>
+        </columnConstraints>
+
+        <Label text="ID Pelanggan" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtId" promptText="PLG-001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Nama Pelanggan" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtNama" promptText="Budi Santoso" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label text="No. Telepon" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelepon" promptText="081234567890" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Level Member" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="cmbLevel" prefWidth="220" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label text="Total Belanja (Rp)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTotalBelanja" promptText="0" text="0" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Tambah Belanja (Rp)" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtTambahBelanja" promptText="50000" text="0" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Tambah Pelanggan" onAction="#tambahPelanggan"/>
+        <Button text="Ubah Pelanggan" onAction="#ubahPelanggan"/>
+        <Button text="Catat Belanja" onAction="#catatBelanja"/>
+        <Button text="Hapus Pelanggan" onAction="#hapusPelanggan"/>
+        <Button text="Bersihkan" onAction="#bersihkanForm"/>
+        <Button text="Kembali ke Dashboard" onAction="#kembaliKeDashboard"/>
+    </HBox>
+
+    <TableView fx:id="tblPelanggan" prefHeight="190">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="90"/>
+            <TableColumn fx:id="colNama" text="Nama Pelanggan" prefWidth="190"/>
+            <TableColumn fx:id="colTelepon" text="No. Telepon" prefWidth="140"/>
+            <TableColumn fx:id="colLevel" text="Level Member" prefWidth="120"/>
+            <TableColumn fx:id="colTotalBelanja" text="Total Belanja" prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <Label text="Riwayat Transaksi Toko / Rekap Pelanggan" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="txtRiwayatBelanja" prefHeight="110" editable="false" wrapText="true"/>
+</VBox>

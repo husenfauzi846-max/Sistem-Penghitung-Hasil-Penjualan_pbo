@@ -13,6 +13,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <javafx.version>21.0.2</javafx.version>
+        <exec.mainClass>com.mycompany.sistempenghitunghasilpenjualan.Launcher</exec.mainClass>
     </properties>
 
     <dependencies>
@@ -49,6 +50,14 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>com.mycompany.sistempenghitunghasilpenjualan.Launcher</mainClass>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>${exec.mainClass}</mainClass>
                 </configuration>
             </plugin>
         </plugins>

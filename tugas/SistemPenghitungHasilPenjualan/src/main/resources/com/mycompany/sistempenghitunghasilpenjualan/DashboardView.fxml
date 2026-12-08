@@ -6,6 +6,7 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
@@ -59,9 +60,15 @@
     </center>
 
     <bottom>
-        <HBox spacing="10">
+        <FlowPane hgap="10" vgap="10">
             <Button text="Input Transaksi Baru" onAction="#bukaFormTransaksi"/>
+            <Button text="Riwayat Transaksi" onAction="#bukaRiwayat"/>
+            <Button text="Produk" onAction="#bukaProduk"/>
+            <Button text="Pelanggan" onAction="#bukaPelanggan"/>
+            <Button text="Komisi &amp; Pajak" onAction="#bukaKomisiPajak"/>
+            <Button text="Laporan" onAction="#bukaLaporan"/>
+            <Button text="Login / Ganti Sesi" onAction="#bukaLogin"/>
             <Button text="Refresh Data" onAction="#muatUlangDashboard"/>
-        </HBox>
+        </FlowPane>
     </bottom>
 </BorderPane>

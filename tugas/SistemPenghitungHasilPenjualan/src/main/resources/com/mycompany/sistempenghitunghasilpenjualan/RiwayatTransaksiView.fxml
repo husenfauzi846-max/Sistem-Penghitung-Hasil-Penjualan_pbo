@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.sistempenghitunghasilpenjualan.RiwayatTransaksiController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Riwayat Transaksi &amp; Pencarian / Filter" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Cari:"/>
+        <TextField fx:id="txtCari" promptText="Kode atau nama item..." prefWidth="220"/>
+
+        <Label text="Jenis:"/>
+        <ComboBox fx:id="cmbFilterJenis" prefWidth="150"/>
+
+        <Label text="Tanggal:"/>
+        <DatePicker fx:id="dpFilterTanggal" prefWidth="160"/>
+
+        <Button text="Reset Filter" onAction="#resetFilter"/>
+    </HBox>
+
+    <TableView fx:id="tblRiwayat" prefHeight="210">
+        <columns>
+            <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="120"/>
+            <TableColumn fx:id="colKode" text="Kode" prefWidth="100"/>
+            <TableColumn fx:id="colNama" text="Nama Item" prefWidth="200"/>
+            <TableColumn fx:id="colJenis" text="Jenis" prefWidth="120"/>
+            <TableColumn fx:id="colJumlah" text="Jumlah" prefWidth="80"/>
+            <TableColumn fx:id="colTotalBersih" text="Total Bersih" prefWidth="140"/>
+            <TableColumn fx:id="colLabaBersih" text="Laba Bersih" prefWidth="140"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Lihat Detail Struk" onAction="#tampilkanStrukTerpilih"/>
+        <Button text="Hapus / Batalkan Transaksi" onAction="#hapusTransaksi"/>
+        <Button text="Refresh" onAction="#muatUlangData"/>
+        <Button text="Kembali ke Dashboard" onAction="#kembaliKeDashboard"/>
+    </HBox>
+
+    <Label text="Detail Struk Transaksi" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="txtDetailStruk" prefHeight="130" editable="false" wrapText="true"
+              style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 13px;"/>
+</VBox>

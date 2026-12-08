@@ -42,7 +42,7 @@ public class DashboardController {
         colLaba.setCellValueFactory(data -> new SimpleStringProperty(formatRupiah(data.getValue().hitungLabaBersih())));
     }
 
-   @FXML
+    @FXML
     public void muatUlangDashboard() {
         if (repository == null) {
             return;
@@ -62,6 +62,48 @@ public class DashboardController {
     private void bukaFormTransaksi() {
         if (navigasiHandler != null) {
             navigasiHandler.accept("TRANSAKSI_FORM");
+        }
+    }
+
+    @FXML
+    private void bukaLogin() {
+        if (navigasiHandler != null) {
+            navigasiHandler.accept("LOGIN");
+        }
+    }
+
+    @FXML
+    private void bukaProduk() {
+        if (navigasiHandler != null) {
+            navigasiHandler.accept("PRODUK");
+        }
+    }
+
+    @FXML
+    private void bukaPelanggan() {
+        if (navigasiHandler != null) {
+            navigasiHandler.accept("PELANGGAN");
+        }
+    }
+
+    @FXML
+    private void bukaRiwayat() {
+        if (navigasiHandler != null) {
+            navigasiHandler.accept("RIWAYAT");
+        }
+    }
+
+    @FXML
+    private void bukaKomisiPajak() {
+        if (navigasiHandler != null) {
+            navigasiHandler.accept("KOMISI_PAJAK");
+        }
+    }
+
+    @FXML
+    private void bukaLaporan() {
+        if (navigasiHandler != null) {
+            navigasiHandler.accept("LAPORAN");
         }
     }
 

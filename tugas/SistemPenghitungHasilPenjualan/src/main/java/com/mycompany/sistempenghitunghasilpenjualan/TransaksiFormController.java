@@ -39,7 +39,7 @@ public class TransaksiFormController {
 
     @FXML
     public void initialize() {
-        cmbJenis.setItems(FXCollections.observableArrayList("Retail", "Grosir", "Jasa"));
+        cmbJenis.setItems(FXCollections.observableArrayList("Satuan", "Grosir", "Jasa"));
         cmbJenis.getSelectionModel().selectFirst();
         dpTanggal.setValue(LocalDate.now());
         cmbJenis.setOnAction(e -> sesuaikanLabelJenis());

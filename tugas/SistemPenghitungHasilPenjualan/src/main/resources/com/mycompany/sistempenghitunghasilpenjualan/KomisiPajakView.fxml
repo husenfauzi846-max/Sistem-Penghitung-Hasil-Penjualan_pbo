@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.sistempenghitunghasilpenjualan.KomisiPajakController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Perhitungan Komisi, Diskon &amp; Pajak" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="170"/>
+            <ColumnConstraints prefWidth="220"/>
+            <ColumnConstraints prefWidth="170"/>
+            <ColumnConstraints prefWidth="220"/>
+        </columnConstraints>
+
+        <Label text="Nominal Transaksi (Rp)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNominal" promptText="100000" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Level Member / Promo" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="cmbLevelMember" prefWidth="220" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label text="Diskon Tambahan (%)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDiskonTambahan" promptText="5" text="0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Tarif Komisi Sales/Kasir (%)" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtTarifKomisi" promptText="3" text="3" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label text="Tarif PPN (%)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTarifPpn" promptText="11" text="11" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Biaya Layanan (Rp)" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtBiayaLayanan" promptText="2500" text="0" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Hitung Simulasi" onAction="#hitungSimulasi"/>
+        <Button text="Muat Total Omzet Repository" onAction="#muatOmzetDariRepository"/>
+        <Button text="Bersihkan" onAction="#bersihkanForm"/>
+        <Button text="Kembali ke Dashboard" onAction="#kembaliKeDashboard"/>
+    </HBox>
+
+    <TextArea fx:id="txtHasilSimulasi" prefHeight="210" editable="false" wrapText="true"
+              style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 13px;"/>
+</VBox>
